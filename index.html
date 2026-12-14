@@ -25,6 +25,28 @@ p{margin:0}
 a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3px}
 @media (max-width:760px){.links{order:3;flex:1 1 100%!important;flex-wrap:nowrap!important;justify-content:space-between!important;gap:8px!important;font-size:14px!important;border-top:1px solid #2a2045;padding-top:10px}nav{justify-content:space-between}}
 @media (max-width:760px){.hero-row{display:grid!important;grid-template-columns:minmax(0,1fr) 44%;column-gap:14px!important;row-gap:18px!important;align-items:start!important}.hero-text{display:contents!important}.hero-chip,.hero-title,.hero-stats{grid-column:1/-1}.hero-chip{font-size:12px!important;justify-self:start}.hero-title{font-size:clamp(38px,11vw,48px)!important}.hero-para{grid-column:1;grid-row:3;font-size:15px!important;line-height:1.5}.hero-btns{grid-column:1;grid-row:4;flex-direction:column}.hero-btns a{text-align:center;padding:12px 10px!important;font-size:15px!important}.hero-media{grid-column:2;grid-row:3/span 2;padding:0!important;align-self:center}.hero-media>div{border-radius:16px!important;padding:5px!important}.hero-media>div>span:first-of-type{top:12px!important;left:12px!important;font-size:11px!important;padding:2px 7px!important}.hero-pad{width:70%!important;left:auto!important;right:-22%!important;bottom:14%!important}.hero-stats{grid-template-columns:repeat(3,minmax(0,1fr))!important;gap:8px!important;margin-top:0!important}.hero-stats>div{padding:10px!important}.hero-stats>div>p:first-child{font-size:22px!important}.hero-stats>div>p:last-child{font-size:12px!important}}
+.rv{position:relative;outline:none}
+.rv-stage{position:relative;height:var(--sh,380px);touch-action:pan-y}
+.rv-s{position:absolute;left:50%;top:50%;border-radius:22px;overflow:hidden;background:#151027;border:2px solid #2a2045;box-shadow:0 18px 40px rgba(0,0,0,.45);cursor:pointer;transition:transform .7s cubic-bezier(.22,.8,.22,1),width .7s cubic-bezier(.22,.8,.22,1),height .7s cubic-bezier(.22,.8,.22,1),opacity .5s,border-color .3s}
+.rv-s.on{cursor:default;border-color:#9146ff;box-shadow:0 0 60px rgba(145,70,255,.45)}
+.rv-s .pv{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transition:opacity .4s}
+.rv-s.on .pv{opacity:0}
+.rv-in{position:absolute;inset:0;display:grid;grid-template-columns:minmax(0,1fr) var(--vw);gap:18px;padding:14px;opacity:0;pointer-events:none;transition:opacity .35s}
+.rv-s.on .rv-in{opacity:1;pointer-events:auto;transition-delay:.3s}
+.rv-t{display:flex;flex-direction:column;gap:12px;padding:12px 4px 8px 12px;min-height:0}
+.rv-tag{align-self:flex-start;background:#c8ff2e;color:#0b0816;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
+.rv-q{font-size:clamp(16px,1.5vw,20px);font-weight:500;color:#f4f1ff;line-height:1.45;flex:1;overflow:hidden}
+.rv-n{color:#b7accf;font-size:15px}.rv-n b{color:#f4f1ff}
+.rv-v{width:100%;aspect-ratio:16/9;background:#000;border-radius:14px;object-fit:contain;align-self:center;display:block}
+.rv-ctrl{display:flex;align-items:center;justify-content:center;gap:16px;margin-top:22px}
+.rv-btn{width:48px;height:48px;border-radius:50%;border:2px solid #9146ff;background:#151027;color:#f4f1ff;display:grid;place-items:center;cursor:pointer;transition:background .2s}
+.rv-btn:hover{background:#9146ff}
+.rv-dots{display:flex;gap:4px;flex-wrap:wrap;justify-content:center}
+.rv-dot{width:24px;height:24px;border:0;background:none;padding:0;cursor:pointer;display:grid;place-items:center}
+.rv-dot::after{content:"";width:8px;height:8px;border-radius:99px;background:#3b2f5c;transition:width .3s,background .3s}
+.rv-dot[aria-current="true"]::after{width:22px;background:#c8ff2e}
+.rv:focus-visible{outline:3px solid #c8ff2e;outline-offset:6px;border-radius:12px}
+@media (max-width:700px){.rv-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px}.rv-v{order:-1;width:var(--vw)}.rv-t{padding:4px 6px 6px;gap:8px}.rv-ctrl{gap:8px}.rv-dot{width:16px}.rv-dot[aria-current="true"]::after{width:14px}.rv-dot::after{width:6px;height:6px}.rv-q{font-size:15px}.rv-n{font-size:14px}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}img,video{max-width:100%}</style>
@@ -163,65 +185,19 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 </section>
 
 <!-- Reviews -->
-<section id="reviews" class="grid-bg" style="padding:clamp(56px,7vw,110px) max(5vw,16px);border-top:1px solid #2a2045;border-bottom:1px solid #2a2045">
-<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
+<section id="reviews" class="grid-bg" style="padding:clamp(56px,7vw,110px) max(5vw,16px);border-top:1px solid #2a2045;border-bottom:1px solid #2a2045;overflow-x:clip">
+<div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:36px">
+<div style="text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center">
 <h2 style="font-size:clamp(36px,4.4vw,60px)">Hear it from streamers</h2>
-<div style="display:flex;flex-wrap:wrap;gap:24px;align-items:stretch">
-<figure style="flex:1.7 1 440px;margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:16px">
-<video src="assets/review-sarah.mp4" poster="assets/review-sarah.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="display:flex;flex-direction:column;gap:8px;padding:0 6px 6px">
-<p style="font-size:20px;font-weight:500">“Working with Tesbel felt like collaborating with a friend who gets it. My channel looks amazing!”</p>
-<p style="color:#b7accf"><b style="color:#f4f1ff">Sara Raehel</b>, Twitch streamer · <a href="https://www.twitch.tv/sraeha360yt1">twitch.tv/sraeha360yt1</a></p>
-</figcaption>
-</figure>
-<figure style="flex:1 1 300px;margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:16px;display:flex;flex-direction:column;gap:16px">
-<video src="assets/review-cosmocrader.mp4" poster="assets/review-cosmocrader.jpg" controls="" preload="metadata" playsinline="" style="width:100%;max-height:520px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="display:flex;flex-direction:column;gap:8px;padding:0 6px 6px">
-<p style="font-size:18px;font-weight:500">“Really enjoyed working with this brand! The promotion went perfectly, communication was smooth, and I'd gladly collaborate with them again.”</p>
-<p style="color:#b7accf"><b style="color:#f4f1ff">cosmocrader1YT</b>, Twitch streamer</p>
-</figcaption>
-</figure>
+<p style="font-size:18px;color:#b7accf">11 video reviews from streamers I've worked with.</p>
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:24px">
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-a.mp4" poster="assets/review-a.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-b.mp4" poster="assets/review-b.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:16/9;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
+<div class="rv" role="region" aria-roledescription="carousel" aria-label="Video reviews" tabindex="0">
+<div class="rv-stage"></div>
+<div class="rv-ctrl">
+<button class="rv-btn rv-prev" type="button" aria-label="Previous review"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+<div class="rv-dots"></div>
+<button class="rv-btn rv-next" type="button" aria-label="Next review"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
 </div>
-<h3 style="font-size:28px;margin-top:8px">More video reviews</h3>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:18px">
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-1.mp4" poster="assets/review-1.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-2.mp4" poster="assets/review-2.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-3.mp4" poster="assets/review-3.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-4.mp4" poster="assets/review-4.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-5.mp4" poster="assets/review-5.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-6.mp4" poster="assets/review-6.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
-<figure style="margin:0;background:#151027;border:1px solid #2a2045;border-radius:20px;padding:12px;display:flex;flex-direction:column;gap:12px">
-<video src="assets/review-7.mp4" poster="assets/review-7.jpg" controls="" preload="metadata" playsinline="" style="width:100%;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;display:block"></video>
-<figcaption style="padding:0 6px 4px;display:flex;align-items:center;gap:8px"><span style="width:10px;height:10px;border-radius:50%;background:#c8ff2e;flex:none"></span><span style="color:#f4f1ff;font-weight:600">Streamer review</span></figcaption>
-</figure>
 </div>
 </div>
 </section>
@@ -412,6 +388,100 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
     e.preventDefault();
     t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
   });
+}
+</script>
+<script>
+{
+  const reviews = [
+    { v: 'review-sarah', q: 'Working with Tesbel felt like collaborating with a friend who gets it. My channel looks amazing!', n: '<b>Sara Raehel</b>, Twitch streamer · <a href="https://www.twitch.tv/sraeha360yt1">twitch.tv/sraeha360yt1</a>' },
+    { v: 'review-cosmocrader', q: 'Really enjoyed working with this brand! The promotion went perfectly, communication was smooth, and I\'d gladly collaborate with them again.', n: '<b>cosmocrader1YT</b>, Twitch streamer' },
+    { v: 'review-a' }, { v: 'review-b' },
+    { v: 'review-1' }, { v: 'review-2' }, { v: 'review-3' }, { v: 'review-4' }, { v: 'review-5' }, { v: 'review-6' }, { v: 'review-7' }
+  ];
+  const root = document.querySelector('.rv'), stage = root.querySelector('.rv-stage'), dotsBox = root.querySelector('.rv-dots');
+  const N = reviews.length, still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur = 0, hover = false, timer = null;
+  const slides = reviews.map((r, i) => {
+    const el = document.createElement('div');
+    el.className = 'rv-s';
+    el.setAttribute('role', 'group');
+    el.setAttribute('aria-roledescription', 'slide');
+    el.setAttribute('aria-label', 'Review ' + (i + 1) + ' of ' + N);
+    el.innerHTML = '<img class="pv" alt="" src="assets/' + r.v + '.jpg">' +
+      '<div class="rv-in"><div class="rv-t"><span class="rv-tag">Streamer review</span>' +
+      '<p class="rv-q">' + (r.q ? '\u201c' + r.q + '\u201d' : 'Hear it in their own words. Press play to watch the full review.') + '</p>' +
+      (r.n ? '<p class="rv-n">' + r.n + '</p>' : '') + '</div>' +
+      '<video class="rv-v" controls playsinline preload="none" poster="assets/' + r.v + '.jpg" src="assets/' + r.v + '.mp4"></video></div>';
+    el.addEventListener('click', () => { if (i !== cur) go(i); });
+    stage.appendChild(el);
+    const d = document.createElement('button');
+    d.type = 'button'; d.className = 'rv-dot'; d.setAttribute('aria-label', 'Show review ' + (i + 1));
+    d.addEventListener('click', () => go(i));
+    dotsBox.appendChild(d);
+    return el;
+  });
+  const vids = slides.map(s => s.querySelector('video'));
+  const dots = [...dotsBox.children];
+  const playing = () => vids.some(v => !v.paused && !v.ended);
+
+  function layout() {
+    const cw = stage.clientWidth, phone = cw < 700;
+    const gap = phone ? 8 : 16;
+    const p1w = phone ? 26 : Math.max(56, Math.min(76, Math.round(cw * 0.06)));
+    const p2w = phone ? 0 : Math.round(p1w * 0.7);
+    const bleed = phone ? 0 : Math.max(0, Math.min(60, (document.documentElement.clientWidth - cw) / 2 - 8));
+    const w0 = Math.min(1000, cw + 2 * bleed - 2 * (gap + p1w + (p2w ? gap + p2w : 0)));
+    let vw, h0;
+    if (phone) { vw = w0 - 24; h0 = Math.round(vw * 9 / 16) + 24 + 10 + 190; }
+    else { vw = Math.round(w0 - 28 - 18 - Math.min(270, w0 * 0.3)); h0 = Math.round(vw * 9 / 16) + 28; }
+    stage.style.setProperty('--sh', (h0 + 24) + 'px');
+    stage.style.setProperty('--vw', vw + 'px');
+    const x1 = w0 / 2 + gap + p1w / 2, x2 = w0 / 2 + gap + p1w + gap + p2w / 2;
+    slides.forEach((el, i) => {
+      let d = ((i - cur) % N + N) % N; if (d > N / 2) d -= N;
+      const a = Math.abs(d), s = Math.sign(d);
+      let w, h, x, o = 1, z = 10 - a;
+      if (a === 0) { w = w0; h = h0; x = 0; }
+      else if (a === 1) { w = p1w; h = Math.round(h0 * (phone ? 0.7 : 0.9)); x = s * x1; }
+      else if (a === 2 && p2w) { w = p2w; h = Math.round(h0 * 0.7); x = s * x2; }
+      else { w = p2w || p1w; h = Math.round(h0 * 0.6); x = s * (p2w ? x2 + 40 : x1 + 30); o = 0; }
+      el.style.width = w + 'px'; el.style.height = h + 'px'; el.style.opacity = o; el.style.zIndex = z;
+      el.style.transform = 'translate(calc(-50% + ' + x + 'px), -50%)';
+      el.style.pointerEvents = o ? 'auto' : 'none';
+      el.classList.toggle('on', a === 0);
+      el.setAttribute('aria-hidden', a === 0 ? 'false' : 'true');
+      el.querySelectorAll('a,video').forEach(c => c.tabIndex = a === 0 ? 0 : -1);
+    });
+    dots.forEach((d, i) => d.setAttribute('aria-current', i === cur ? 'true' : 'false'));
+  }
+  function go(i) {
+    vids.forEach(v => { if (!v.paused) v.pause(); });
+    cur = (i + N) % N; layout(); restart();
+  }
+  function restart() {
+    clearInterval(timer);
+    if (still) return;
+    timer = setInterval(() => { if (!hover && !playing() && !document.hidden) go(cur + 1); }, 5000);
+  }
+  root.querySelector('.rv-prev').addEventListener('click', () => go(cur - 1));
+  root.querySelector('.rv-next').addEventListener('click', () => go(cur + 1));
+  root.addEventListener('keydown', e => {
+    if (e.target.tagName === 'VIDEO') return;
+    if (e.key === 'ArrowLeft') { e.preventDefault(); go(cur - 1); }
+    if (e.key === 'ArrowRight') { e.preventDefault(); go(cur + 1); }
+  });
+  stage.addEventListener('mouseenter', () => { hover = true; });
+  stage.addEventListener('mouseleave', () => { hover = false; });
+  let sx = null, sy = 0;
+  stage.addEventListener('pointerdown', e => { if (e.target.tagName === 'VIDEO') return; sx = e.clientX; sy = e.clientY; });
+  stage.addEventListener('pointerup', e => {
+    if (sx === null) return;
+    const dx = e.clientX - sx, dy = e.clientY - sy; sx = null;
+    if (Math.abs(dx) > 40 && Math.abs(dx) > Math.abs(dy)) go(cur + (dx < 0 ? 1 : -1));
+  });
+  vids.forEach(v => v.addEventListener('play', () => vids.forEach(o => { if (o !== v) o.pause(); })));
+  const ro = new ResizeObserver(layout); ro.observe(stage);
+  layout(); restart();
 }
 </script>
 </body>
