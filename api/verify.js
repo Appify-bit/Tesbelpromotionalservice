@@ -16,8 +16,11 @@ module.exports = async (req, res) => {
     });
     const body = await r.json();
     const d = body && body.data;
+    // With 'pass transaction fees to customers' on, the charged amount includes
+    // Paystack's fee, so compare the price that was asked for (requested_amount).
+    const asked = d ? Number(d.requested_amount != null ? d.requested_amount : d.amount) : 0;
     const paid = r.ok && body.status && d && d.status === 'success' &&
-      d.currency === 'USD' && Number(d.amount) === PLANS[plan];
+      d.currency === 'USD' && asked === PLANS[plan] && Number(d.amount) >= PLANS[plan];
     if (!paid) return res.status(402).json({ ok: false, error: 'not_paid' });
     return res.status(200).json({ ok: true, plan, reference: d.reference, email: d.customer && d.customer.email });
   } catch (e) {
