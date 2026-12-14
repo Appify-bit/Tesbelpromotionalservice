@@ -53,6 +53,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 @media (max-width:700px){.rv-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px}.rv-vw{order:-1;width:var(--vw)}.rv-t{padding:2px 6px 4px;gap:8px;justify-content:flex-start}.rv-ctrl{gap:8px}.rv-dot{width:16px}.rv-dot[aria-current="true"]::after{width:14px}.rv-dot::after{width:6px;height:6px}.rv-q{font-size:15px}.rv-n{font-size:14px}}
 @media (max-width:760px){.st-row{display:block!important}.st-row::after{content:"";display:block;clear:both}.st-img{float:right;width:46%!important;max-width:none!important;margin:4px 0 12px 14px;border-radius:14px!important}.st-text{display:block!important;font-size:15px!important;line-height:1.55}.st-text h3{font-size:20px!important;margin-bottom:12px}.st-text p{margin:0 0 12px}.st-areas{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.st-areas>div{padding:14px!important}.st-areas h3{font-size:16px!important}.st-areas p{font-size:13px!important}}
 @media (max-width:760px){footer p{text-align:left!important;font-size:15px!important}}
+.pay-bg{position:fixed;inset:0;z-index:50;background:rgba(5,3,12,.78);backdrop-filter:blur(4px);display:grid;place-items:center;padding:16px}
+.pay-bg[hidden],#pay [hidden]{display:none!important}
+.pay-box{font:16px/1.55 Inter,system-ui,sans-serif;color:#f4f1ff;width:min(100%,440px);background:#151027;border:2px solid #9146ff;border-radius:22px;padding:26px;box-shadow:0 0 70px rgba(145,70,255,.45);display:flex;flex-direction:column;gap:14px;position:relative}
+.pay-box h3{font-size:26px}
+.pay-box label{display:flex;flex-direction:column;gap:6px;font-weight:600;font-size:14px;color:#d9c7ff}
+.pay-box input{font:16px Inter,system-ui,sans-serif;padding:13px 14px;border-radius:12px;border:2px solid #2a2045;background:#0b0816;color:#f4f1ff}
+.pay-box input:focus{outline:none;border-color:#c8ff2e}
+.pay-go{background:#c8ff2e;color:#0b0816;border:0;border-radius:12px;padding:15px;font:700 17px Inter,system-ui,sans-serif;cursor:pointer;min-height:48px}
+.pay-go[disabled]{opacity:.6;cursor:wait}
+.pay-x{position:absolute;top:12px;right:12px;width:40px;height:40px;border-radius:50%;border:0;background:#1c1433;color:#f4f1ff;font-size:22px;cursor:pointer}
+.pay-msg{font-size:14px;color:#b7accf}.pay-err{color:#ff8a9a}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}img,video{max-width:100%}</style>
@@ -297,7 +308,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 <div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#cfc5e6">
 <p>✓ Basic channel review</p><p>✓ Profile and branding assessment</p><p>✓ Identification of growth issues</p><p>✓ Basic improvement recommendations</p>
 </div>
-<a class="btn" href="https://discord.gg/2a3h6mG6" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready</a>
+<a class="btn pay" data-plan="basic" href="https://discord.gg/2a3h6mG6" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready</a>
 </div>
 <div class="card" style="background:#151027;border:1px solid #2a2045;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
 <h3 style="font-size:24px">Standard</h3>
@@ -305,7 +316,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 <div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#cfc5e6">
 <p>✓ Everything in Basic</p><p>✓ Detailed channel audit</p><p>✓ Content and SEO analysis</p><p>✓ Audience engagement review</p><p>✓ Personalized growth recommendations</p>
 </div>
-<a class="btn" href="https://discord.gg/2a3h6mG6" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready</a>
+<a class="btn pay" data-plan="standard" href="https://discord.gg/2a3h6mG6" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready</a>
 </div>
 <div class="card" style="background:#9146ff;border:1px solid #b48aff;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 50px rgba(145,70,255,.45)">
 <div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:24px">Premium</h3><span style="background:#c8ff2e;color:#0b0816;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px">Best value</span></div>
@@ -313,7 +324,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 <div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#f3ecff">
 <p>✓ Everything in Standard</p><p>✓ Comprehensive channel analysis</p><p>✓ Competitor analysis</p><p>✓ Content strategy recommendations</p><p>✓ Branding and optimization guidance</p><p>✓ Personalized growth action plan</p>
 </div>
-<a class="btn" href="https://discord.gg/2a3h6mG6" style="text-align:center;background:#c8ff2e;color:#0b0816;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready</a>
+<a class="btn pay" data-plan="premium" href="https://discord.gg/2a3h6mG6" style="text-align:center;background:#c8ff2e;color:#0b0816;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready</a>
 </div>
 </div>
 </div>
@@ -575,6 +586,85 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
       else if (!v.paused) { v._auto = true; v.pause(); }
     }, { threshold: 0.5 }).observe(v);
   }
+}
+</script>
+<div class="pay-bg" id="pay" hidden>
+<div class="pay-box" role="dialog" aria-modal="true" aria-labelledby="pay-title">
+<button class="pay-x" type="button" aria-label="Close">×</button>
+<div id="pay-form-view" style="display:flex;flex-direction:column;gap:14px">
+<span style="align-self:flex-start;background:#c8ff2e;color:#0b0816;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px" id="pay-plan">Standard</span>
+<h3 id="pay-title">Pay <span id="pay-amt">$29</span></h3>
+<form id="pay-form" novalidate style="display:flex;flex-direction:column;gap:14px">
+<label for="pay-email">Your email<input id="pay-email" type="email" autocomplete="email" required placeholder="you@example.com"></label>
+<label for="pay-discord">Discord or Twitch username <span style="font-weight:400;color:#8f84a8">(so I can reach you)</span><input id="pay-discord" type="text" autocomplete="off" maxlength="60" placeholder="@yourname"></label>
+<p class="pay-msg pay-err" id="pay-err" hidden></p>
+<button class="pay-go" type="submit" id="pay-go">Pay with Paystack</button>
+</form>
+<p class="pay-msg">Secure card payment by Paystack. Your card details go to Paystack, never to this site.</p>
+</div>
+<div id="pay-done-view" hidden style="display:flex;flex-direction:column;gap:14px">
+<h3 id="pay-done-title">Payment confirmed</h3>
+<p style="color:#cfc5e6" id="pay-done-text">Thanks! Join my Discord and send your channel link so I can start your audit.</p>
+<a class="btn" href="https://discord.gg/2a3h6mG6" style="text-align:center;background:#c8ff2e;color:#0b0816;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">Join Discord to get started</a>
+<p class="pay-msg" id="pay-ref"></p>
+</div>
+</div>
+</div>
+<script>
+{
+  // Paystack PUBLIC key (pk_test_... or pk_live_...). Never put the secret sk_ key here.
+  const PAYSTACK_PUBLIC_KEY = '';
+  const PLANS = { basic: ['Basic', 19], standard: ['Standard', 29], premium: ['Premium', 39] };
+  const $ = id => document.getElementById(id);
+  const bg = $('pay'), form = $('pay-form'), go = $('pay-go'), err = $('pay-err');
+  let plan = null, lastFocus = null, sdk = null;
+  const loadSdk = () => sdk || (sdk = new Promise((ok, no) => {
+    const sc = document.createElement('script'); sc.src = 'https://js.paystack.co/v2/inline.js';
+    sc.onload = ok; sc.onerror = () => { sdk = null; no(); }; document.head.appendChild(sc);
+  }));
+  const show = view => { $('pay-form-view').hidden = view !== 'form'; $('pay-done-view').hidden = view !== 'done'; };
+  const open = p => {
+    plan = p; lastFocus = document.activeElement;
+    $('pay-plan').textContent = PLANS[p][0] + ' package';
+    $('pay-amt').textContent = '$' + PLANS[p][1];
+    go.textContent = 'Pay $' + PLANS[p][1] + ' with Paystack'; go.disabled = false;
+    err.hidden = true; show('form'); bg.hidden = false; $('pay-email').focus(); loadSdk().catch(() => {});
+  };
+  const close = () => { bg.hidden = true; if (lastFocus) lastFocus.focus(); };
+  const fail = t => { err.textContent = t; err.hidden = false; go.disabled = false; go.textContent = 'Pay $' + PLANS[plan][1] + ' with Paystack'; };
+  if (PAYSTACK_PUBLIC_KEY.startsWith('pk_')) {
+    document.querySelectorAll('a.pay[data-plan]').forEach(a => a.addEventListener('click', e => { e.preventDefault(); open(a.dataset.plan); }));
+  }
+  bg.querySelector('.pay-x').addEventListener('click', close);
+  bg.addEventListener('click', e => { if (e.target === bg) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape' && !bg.hidden) close(); });
+  form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const email = $('pay-email').value.trim(), who = $('pay-discord').value.trim();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return fail('Please enter a valid email address.');
+    err.hidden = true; go.disabled = true; go.textContent = 'Opening Paystack…';
+    try { await loadSdk(); } catch (x) { return fail('Paystack could not load. Check your connection and try again.'); }
+    const ref = 'tesbel_' + plan + '_' + Date.now().toString(36) + Math.random().toString(36).slice(2, 7);
+    new PaystackPop().newTransaction({
+      key: PAYSTACK_PUBLIC_KEY, email, amount: PLANS[plan][1] * 100, currency: 'USD', reference: ref,
+      metadata: { plan, contact: who, custom_fields: [
+        { display_name: 'Package', variable_name: 'package', value: PLANS[plan][0] },
+        { display_name: 'Discord or Twitch', variable_name: 'contact', value: who || '-' } ] },
+      onSuccess: async tx => {
+        const r = (tx && (tx.reference || tx.trxref)) || ref;
+        go.textContent = 'Confirming payment…';
+        let ok = false;
+        try { const res = await fetch('/api/verify?plan=' + plan + '&reference=' + encodeURIComponent(r)); ok = res.ok && (await res.json()).ok; } catch (x) {}
+        $('pay-done-title').textContent = ok ? 'Payment confirmed' : 'Payment received';
+        $('pay-done-text').textContent = ok
+          ? 'Thanks! Join my Discord and send your channel link so I can start your ' + PLANS[plan][0] + ' audit.'
+          : 'Thanks! Paystack has your payment and I will confirm it shortly. Join my Discord and send your channel link.';
+        $('pay-ref').textContent = 'Payment reference: ' + r;
+        show('done');
+      },
+      onCancel: () => fail('Payment was cancelled. You can try again.')
+    });
+  });
 }
 </script>
 </body>
