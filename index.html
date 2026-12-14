@@ -28,6 +28,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}img,video{max-width:100%}</style>
+<script>if ("scrollRestoration" in history) history.scrollRestoration = "manual";</script>
 </head>
 <body>
 <div style="width:100%;font:16px/1.6 Inter,system-ui,sans-serif;color:#f4f1ff;background:#0b0816">
@@ -382,9 +383,9 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
       entries.forEach(e => {
         if (!e.isIntersecting) return;
         io.unobserve(e.target);
-        const el = e.target, to = +el.dataset.count, start = performance.now(), dur = 1800;
+        const el = e.target, to = +el.dataset.count, start = performance.now(), dur = 4000;
         const step = now => {
-          const p = Math.min(1, (now - start) / dur), k = 1 - Math.pow(1 - p, 3);
+          const p = Math.min(1, (now - start) / dur), k = 1 - Math.pow(1 - p, 1.5);
           el.textContent = fmt(to * k, el);
           if (p < 1) requestAnimationFrame(step);
         };
@@ -393,6 +394,24 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
     }, { threshold: 0.6 });
     els.forEach(el => io.observe(el));
   }
+}
+</script>
+<script>
+{
+  const top = () => window.scrollTo(0, 0);
+  if (location.hash) history.replaceState(null, '', location.pathname + location.search);
+  top();
+  addEventListener('load', top);
+  addEventListener('pageshow', e => { if (e.persisted) top(); });
+  document.addEventListener('click', e => {
+    const a = e.target.closest('a[href^="#"]');
+    if (!a) return;
+    const id = a.getAttribute('href').slice(1);
+    const t = id ? document.getElementById(id) : null;
+    if (!t) return;
+    e.preventDefault();
+    t.scrollIntoView({ behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' });
+  });
 }
 </script>
 </body>
