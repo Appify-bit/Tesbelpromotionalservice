@@ -51,6 +51,7 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 .rv-dot[aria-current="true"]::after{width:22px;background:#c8ff2e}
 .rv:focus-visible{outline:3px solid #c8ff2e;outline-offset:6px;border-radius:12px}
 @media (max-width:700px){.rv-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px}.rv-vw{order:-1;width:var(--vw)}.rv-t{padding:2px 6px 4px;gap:8px;justify-content:flex-start}.rv-ctrl{gap:8px}.rv-dot{width:16px}.rv-dot[aria-current="true"]::after{width:14px}.rv-dot::after{width:6px;height:6px}.rv-q{font-size:15px}.rv-n{font-size:14px}}
+@media (max-width:760px){.st-row{display:block!important}.st-row::after{content:"";display:block;clear:both}.st-img{float:right;width:46%!important;max-width:none!important;margin:4px 0 12px 14px;border-radius:14px!important}.st-text{display:block!important;font-size:15px!important;line-height:1.55}.st-text h3{font-size:20px!important;margin-bottom:12px}.st-text p{margin:0 0 12px}.st-areas{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.st-areas>div{padding:14px!important}.st-areas h3{font-size:16px!important}.st-areas p{font-size:13px!important}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}img,video{max-width:100%}</style>
@@ -231,17 +232,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 <section id="strategy" style="background:#120d22;padding:clamp(56px,7vw,110px) max(5vw,16px);border-top:1px solid #2a2045">
 <div style="max-width:1240px;margin:0 auto;display:flex;flex-direction:column;gap:40px">
 <h2 style="font-size:clamp(36px,4.4vw,60px)">Strategies we use</h2>
-<div style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
-<div style="flex:1.1 1 420px;display:flex;flex-direction:column;gap:16px;color:#cfc5e6;font-size:17px">
+<div class="st-row" style="display:flex;flex-wrap:wrap;gap:40px;align-items:flex-start">
+<img class="st-img" src="assets/audit.webp" alt="Gaming channel audit graphic: the audit process, what you get and the result" style="flex:1 1 380px;width:100%;max-width:560px;border-radius:20px;border:1px solid #2a2045;display:block;order:2">
+<div class="st-text" style="flex:1.1 1 420px;display:flex;flex-direction:column;gap:16px;color:#cfc5e6;font-size:17px">
 <h3 style="font-size:26px;color:#ffffff;line-height:1.2">What is a channel audit, and how can it help your gaming channel grow?</h3>
 <p>A channel audit is a thorough assessment of your gaming channel to find the issues affecting its growth and performance. I carefully examine your branding, profile presentation, stream titles, graphics, content strategy and discoverability to understand what might be holding your channel back.</p>
 <p>The goal isn't just to find problems but to fix them. Once the weak areas are clear, we work on improving them, strengthening your channel's overall presentation and building a more effective strategy to attract your target audience.</p>
 <p>The result is a stronger foundation for organic growth: more people discover your content, engage with your streams and become part of your community.</p>
 <p style="color:#c8ff2e;font-weight:600">Sometimes your channel doesn't need more effort. It needs the right analysis and strategy.</p>
 </div>
-<img src="assets/audit.webp" alt="Gaming channel audit graphic: the audit process, what you get and the result" style="flex:1 1 380px;width:100%;max-width:560px;border-radius:20px;border:1px solid #2a2045;display:block">
 </div>
-<div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
+<div class="st-areas" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,240px),1fr));gap:16px">
 <div style="background:#1a1430;border:1px solid #2a2045;border-radius:14px;padding:18px 20px;display:flex;flex-direction:column;gap:4px">
 <h3 style="font-size:19px">Profile and branding</h3>
 <p style="color:#b7accf;font-size:15px">How your channel looks to a first-time visitor.</p>
