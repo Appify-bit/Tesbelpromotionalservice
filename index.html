@@ -53,6 +53,17 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 @media (max-width:700px){.rv-in{grid-template-columns:1fr;grid-template-rows:auto minmax(0,1fr);gap:10px;padding:10px}.rv-vw{order:-1;width:var(--vw)}.rv-t{padding:2px 6px 4px;gap:8px;justify-content:flex-start}.rv-ctrl{gap:8px}.rv-dot{width:16px}.rv-dot[aria-current="true"]::after{width:14px}.rv-dot::after{width:6px;height:6px}.rv-q{font-size:15px}.rv-n{font-size:14px}}
 @media (max-width:760px){.st-row{display:block!important}.st-row::after{content:"";display:block;clear:both}.st-img{float:right;width:46%!important;max-width:none!important;margin:4px 0 12px 14px;border-radius:14px!important}.st-text{display:block!important;font-size:15px!important;line-height:1.55}.st-text h3{font-size:20px!important;margin-bottom:12px}.st-text p{margin:0 0 12px}.st-areas{grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:10px!important}.st-areas>div{padding:14px!important}.st-areas h3{font-size:16px!important}.st-areas p{font-size:13px!important}}
 @media (max-width:760px){footer p{text-align:left!important;font-size:15px!important}}
+.tier-bronze{--m1:#f3b27a;--m2:#cd7f32;--m3:#7a4419;--gl:rgba(205,127,50,.28)}
+.tier-silver{--m1:#ffffff;--m2:#c3c8d2;--m3:#7b818d;--gl:rgba(195,200,210,.22)}
+.tier-gold{--m1:#fff3b0;--m2:#f5c542;--m3:#a87208;--gl:rgba(245,197,66,.38)}
+.tier{background:linear-gradient(180deg,color-mix(in srgb,var(--m2) 14%,#151027),#151027 55%);border:2px solid var(--m2);box-shadow:0 0 44px var(--gl)}
+.tier.card:hover{border-color:var(--m1)}
+.tier-chip{background:linear-gradient(135deg,var(--m1),var(--m2) 55%,var(--m3));color:#120b05;font-weight:800;font-size:13px;padding:5px 12px;border-radius:99px;letter-spacing:.2px}
+.tier-best{background:#0b0816;color:var(--m1);border:1px solid var(--m2);font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px}
+.tier-price{background:linear-gradient(180deg,var(--m1),var(--m2) 60%,var(--m3));-webkit-background-clip:text;background-clip:text;color:transparent}
+.tier-li{margin:0}.tier-li span{color:var(--m2);font-weight:800}
+.tier-btn{background:linear-gradient(135deg,var(--m1),var(--m2) 55%,var(--m3));color:#120b05;border:0}
+.tier-btn:hover{box-shadow:0 8px 24px var(--gl)!important}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 <style>html{scroll-behavior:smooth;scroll-padding-top:80px}img,video{max-width:100%}</style>
@@ -301,32 +312,29 @@ a:focus-visible,button:focus-visible{outline:3px solid #c8ff2e;outline-offset:3p
 <p style="font-size:18px;color:#b7accf">You're paying for analysis and a plan. Nobody can honestly guarantee follower numbers, so I don't.</p>
 </div>
 <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px;align-items:stretch">
-<div class="card" style="background:#151027;border:1px solid #2a2045;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
-<h3 style="font-size:24px">Basic</h3>
-<p style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$19</p>
-<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#cfc5e6">
-<p>✓ Basic channel review</p><p>✓ Profile and branding assessment</p><p>✓ Identification of growth issues</p><p>✓ Basic improvement recommendations</p>
+<div class="card tier tier-bronze" style="border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="tier-chip">Bronze tier</span></div>
+<h3 style="font-size:26px;color:#ffffff">Basic</h3>
+<p class="tier-price" style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$19</p>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#d8d3e6"><p class="tier-li"><span aria-hidden="true">✓</span> Basic channel review</p><p class="tier-li"><span aria-hidden="true">✓</span> Profile and branding assessment</p><p class="tier-li"><span aria-hidden="true">✓</span> Identification of growth issues</p><p class="tier-li"><span aria-hidden="true">✓</span> Basic improvement recommendations</p></div>
+<a class="btn tier-btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready, pay $19</a>
+<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;color:#cfc5e6">Enter <b>$19</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
 </div>
-<a class="btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready, pay $19</a>
-<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;opacity:.85">Enter <b>$19</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
+<div class="card tier tier-silver" style="border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="tier-chip">Silver tier</span></div>
+<h3 style="font-size:26px;color:#ffffff">Standard</h3>
+<p class="tier-price" style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$29</p>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#d8d3e6"><p class="tier-li"><span aria-hidden="true">✓</span> Everything in Basic</p><p class="tier-li"><span aria-hidden="true">✓</span> Detailed channel audit</p><p class="tier-li"><span aria-hidden="true">✓</span> Content and SEO analysis</p><p class="tier-li"><span aria-hidden="true">✓</span> Audience engagement review</p><p class="tier-li"><span aria-hidden="true">✓</span> Personalized growth recommendations</p></div>
+<a class="btn tier-btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready, pay $29</a>
+<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;color:#cfc5e6">Enter <b>$29</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
 </div>
-<div class="card" style="background:#151027;border:1px solid #2a2045;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
-<h3 style="font-size:24px">Standard</h3>
-<p style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$29</p>
-<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#cfc5e6">
-<p>✓ Everything in Basic</p><p>✓ Detailed channel audit</p><p>✓ Content and SEO analysis</p><p>✓ Audience engagement review</p><p>✓ Personalized growth recommendations</p>
-</div>
-<a class="btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;border:2px solid #9146ff;color:#f4f1ff;font-weight:700;text-decoration:none;padding:13px;border-radius:12px">I'm ready, pay $29</a>
-<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;opacity:.85">Enter <b>$29</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
-</div>
-<div class="card" style="background:#9146ff;border:1px solid #b48aff;border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px;box-shadow:0 0 50px rgba(145,70,255,.45)">
-<div style="display:flex;justify-content:space-between;align-items:center;gap:8px"><h3 style="font-size:24px">Premium</h3><span style="background:#c8ff2e;color:#0b0816;font-weight:700;font-size:13px;padding:4px 10px;border-radius:99px">Best value</span></div>
-<p style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$39</p>
-<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#f3ecff">
-<p>✓ Everything in Standard</p><p>✓ Comprehensive channel analysis</p><p>✓ Competitor analysis</p><p>✓ Content strategy recommendations</p><p>✓ Branding and optimization guidance</p><p>✓ Personalized growth action plan</p>
-</div>
-<a class="btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;background:#c8ff2e;color:#0b0816;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready, pay $39</a>
-<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;opacity:.85">Enter <b>$39</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
+<div class="card tier tier-gold" style="border-radius:20px;padding:30px;display:flex;flex-direction:column;gap:14px">
+<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap"><span class="tier-chip">Gold tier</span><span class="tier-best">Best value</span></div>
+<h3 style="font-size:26px;color:#ffffff">Premium</h3>
+<p class="tier-price" style="font-family:'Chakra Petch',sans-serif;font-weight:700;font-size:56px;line-height:1">$39</p>
+<div style="display:flex;flex-direction:column;gap:8px;flex:1;color:#d8d3e6"><p class="tier-li"><span aria-hidden="true">✓</span> Everything in Standard</p><p class="tier-li"><span aria-hidden="true">✓</span> Comprehensive channel analysis</p><p class="tier-li"><span aria-hidden="true">✓</span> Competitor analysis</p><p class="tier-li"><span aria-hidden="true">✓</span> Content strategy recommendations</p><p class="tier-li"><span aria-hidden="true">✓</span> Branding and optimization guidance</p><p class="tier-li"><span aria-hidden="true">✓</span> Personalized growth action plan</p></div>
+<a class="btn tier-btn" href="https://checkout.bachs.io/pay/pl_8b5466727c4e" target="_blank" rel="noopener" style="text-align:center;font-weight:700;text-decoration:none;padding:15px;border-radius:12px">I'm ready, pay $39</a>
+<p style="margin:0;font-size:13px;line-height:1.45;text-align:center;color:#cfc5e6">Enter <b>$39</b> as the amount on the secure checkout page, then send your receipt on <a href="https://discord.gg/2a3h6mG6" style="color:inherit;text-decoration:underline">Discord</a>.</p>
 </div>
 </div>
 </div>
